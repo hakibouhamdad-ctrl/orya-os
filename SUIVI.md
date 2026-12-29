@@ -7,7 +7,7 @@ Windows : Wine/Bottles + WinBoat. fprintd + Howdy, mot de passe toujours disponi
 Productivité : palette de commandes, presse-papiers, Focus, OCR, dictée, automatisations.
 
 ## Versions
-- [ ] 0.1 ISO Debian + KDE, nom et logo, test QEMU (code écrit, build à valider)
+- [x] 0.1 ISO Debian + KDE, nom et logo : construite, bureau démarré dans QEMU (run 52482972834). Reste à vérifier à l’œil : fond d’écran, animation, menu de démarrage
 - [ ] 0.2 Démarrage animé complet, connexion, thème
 - [ ] 0.3 Barre, Dock, lanceur
 - [ ] 0.4 Personnalisation, Réglages, bureaux
