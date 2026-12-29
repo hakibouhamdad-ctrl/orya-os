@@ -1,0 +1,7 @@
+[Unit]
+Description=Test de demarrage ORYA (CI uniquement)
+ConditionKernelCommandLine=orya.ci
+[Service]
+ExecStart=/usr/local/bin/orya-boot-check
+[Install]
+WantedBy=multi-user.target

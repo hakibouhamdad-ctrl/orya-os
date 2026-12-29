@@ -1,0 +1,6 @@
+#!/bin/sh
+# Applique le fond ORYA une seule fois par utilisateur
+flag="$HOME/.config/orya-first-login.done"
+[ -e "$flag" ] && exit 0
+sleep 5
+plasma-apply-wallpaperimage /usr/share/orya/wallpaper.png && touch "$flag"

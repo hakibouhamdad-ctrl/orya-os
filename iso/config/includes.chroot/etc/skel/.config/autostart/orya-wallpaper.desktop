@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=ORYA premier demarrage
+Exec=/usr/local/bin/orya-first-login
+OnlyShowIn=KDE;

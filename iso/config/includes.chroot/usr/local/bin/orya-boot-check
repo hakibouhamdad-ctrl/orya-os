@@ -1,0 +1,9 @@
+#!/bin/sh
+for i in $(seq 1 120); do
+  if pgrep -x plasmashell >/dev/null; then
+    sleep 30
+    pgrep -x plasmashell >/dev/null && { echo ORYA-DESKTOP-OK > /dev/ttyS0; exit 0; }
+  fi
+  sleep 5
+done
+{ echo ORYA-DESKTOP-FAIL; systemctl --failed; journalctl -b -p err --no-pager | tail -60; } > /dev/ttyS0

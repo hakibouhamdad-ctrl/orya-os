@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+cat > /usr/lib/os-release <<'R'
+PRETTY_NAME="ORYA OS 0.1"
+NAME="ORYA OS"
+VERSION_ID="0.1"
+VERSION="0.1"
+VERSION_CODENAME=trixie
+ID=orya
+ID_LIKE=debian
+R
+systemctl enable orya-boot-check.service
+plymouth-set-default-theme -R orya

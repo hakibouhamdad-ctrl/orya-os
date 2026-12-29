@@ -1,0 +1,38 @@
+name: ISO ORYA OS
+on:
+  push:
+    paths: ["iso/**", "scripts/**", ".github/workflows/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  iso:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Liberer de la place
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+      - name: Construire l'ISO
+        run: docker run --rm --privileged -v "$PWD:/w" debian:trixie bash /w/scripts/build.sh
+      - name: Tester le demarrage
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-x86 xorriso socat imagemagick
+          sudo chmod 666 /dev/kvm
+          ./scripts/test-boot.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: journal-et-capture
+          path: |
+            serial.log
+            screen.png
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orya-os-iso
+          path: orya-os-0.1.iso
+          compression-level: 0
+          retention-days: 14
